@@ -1,0 +1,31 @@
+name: openenv-browser
+version: "1.0"
+description: "A simulated browser environment with an interactive UI."
+
+observation_schema:
+  type: object
+  properties:
+    ui_state:
+      type: object
+      description: "Current DOM elements, page state, and form data"
+    task_description:
+      type: string
+      description: "Goal for the current episode"
+
+action_schema:
+  type: object
+  properties:
+    type:
+      type: string
+      enum: ["click_button", "fill_form", "navigate_page", "search"]
+    target:
+      type: string
+      description: "Element ID to interact with"
+    value:
+      type: string
+      description: "Optional text value used when typing into inputs"
+
+endpoints:
+  reset: /reset
+  step: /step
+  state: /state

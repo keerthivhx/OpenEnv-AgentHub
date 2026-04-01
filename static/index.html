@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenEnv Browser Simulator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sidebar for Controls & Logs -->
+        <aside class="sidebar glass-panel">
+            <div class="branding">
+                <div class="logo"></div>
+                <h1>OpenEnv AgentHub</h1>
+            </div>
+
+            <div class="control-panel section">
+                <h2>Environment Controls</h2>
+                <div class="control-group">
+                    <label for="difficulty-select">Difficulty Level</label>
+                    <select id="difficulty-select">
+                        <option value="easy">Easy (Task 1)</option>
+                        <option value="medium">Medium (Task 2)</option>
+                        <option value="hard">Hard (Task 3)</option>
+                    </select>
+                </div>
+                <button id="reset-btn" class="btn primary-btn">Reset Environment</button>
+            </div>
+
+            <div class="status-panel section">
+                <h2>Current Task</h2>
+                <p id="task-desc" class="task-desc">Loading...</p>
+                <div class="metrics">
+                    <div class="metric">
+                        <span class="label">Reward</span>
+                        <span id="reward-val" class="value text-gradient">0.00</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Status</span>
+                        <span id="status-val" class="value status-badge badge-active">Running</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="logs-panel section">
+                <h2>Action History</h2>
+                <ul id="action-logs" class="action-logs">
+                    <!-- Logs injected via JS -->
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Workspace: The Simulated Browser -->
+        <main class="workspace">
+            <div class="browser-window glass-panel">
+                <div class="browser-header">
+                    <div class="traffic-lights">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="address-bar">
+                        <span id="current-url" class="url">openenv://localhost</span>
+                    </div>
+                </div>
+                
+                <div class="browser-viewport" id="viewport">
+                    <!-- DOM Elements injected here -->
+                    <div class="loader">Starting Environment...</div>
+                </div>
+            </div>
+            
+            <!-- Manual Action Palette for debugging -->
+            <div class="action-palette glass-panel">
+                <h3>Manual Debug Interaction</h3>
+                <p>Simulate agent actions directly</p>
+                <form id="manual-step-form" class="debug-form">
+                    <input type="text" id="manual-target" placeholder="Target ID" required>
+                    <input type="text" id="manual-value" placeholder="Value (if typing/filling)">
+                    <button type="submit" class="btn secondary-btn">Step Action</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Animated background elements -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
